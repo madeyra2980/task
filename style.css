@@ -1,0 +1,412 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-bg-main: #F7F9E6;
+    /* Основной фон сайта */
+    --color-primary: #3144A3;
+    /* Акцентный синий (заголовки, кнопки) */
+    --color-gray: #D9D9D9;
+    /* Тонкие линии, фон фото */
+    --color-text-dark: #1A1A1A;
+    --color-text-light: #505050;
+    --color-white: #FFFFFF;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Плавный скролл до якорей */
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-bg-main);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1200px;
+    /* Профессиональный широкий контейнер */
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ── Типографика ── */
+h1,
+h2,
+h3 {
+    color: var(--color-primary);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 3rem;
+    /* Крупный заголовок на главном */
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+}
+
+p {
+    color: var(--color-text-light);
+    margin-bottom: 16px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 16px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: #25368a;
+    /* Тон чуть темнее */
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(49, 68, 163, 0.05);
+}
+
+.large-btn {
+    width: 100%;
+    text-align: center;
+    margin-top: 24px;
+}
+
+/* ── Навигация (Navbar) ── */
+.navbar {
+    background-color: rgba(247, 249, 230, 0.95);
+    /* Полупрозрачный фон */
+    padding: 16px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--color-gray);
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-text-dark);
+    margin: 0 16px;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+    color: var(--color-primary);
+}
+
+.nav-phone {
+    text-decoration: none;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.hero {
+    padding: 160px 0 100px;
+    /* Отступ сверху из-за фикс. навбара */
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    /* Текст шире фото */
+    gap: 60px;
+    align-items: center;
+}
+
+.hero-subtitle {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin-bottom: 8px;
+}
+
+.hero-description {
+    font-size: 1.25rem;
+    margin-bottom: 40px;
+    max-width: 600px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 16px;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.photo-bg-circle {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background-color: var(--color-gray);
+    /* Серый круг из палитры */
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.expert-photo {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    position: relative;
+    z-index: 2;
+    object-fit: contain;
+}
+
+/* ── Достижения (Achievements) ── */
+.achievements {
+    padding: 100px 0;
+    background-color: var(--color-white);
+    /* Контрастный фон */
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.pre-title {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.grid-achievements {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background: var(--color-bg-main);
+    /* Легкий фон карточки */
+    border-radius: 12px;
+    padding: 40px 24px;
+    text-align: center;
+    border: 1px solid var(--color-gray);
+    /* Тонкая граница */
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.unit {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.label {
+    font-size: 1rem;
+    color: var(--color-text-dark);
+    line-height: 1.4;
+}
+
+/* ── Обо мне детально (About Detailed) ── */
+.about-detailed {
+    padding: 100px 0;
+}
+
+.grid-about {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 80px;
+    align-items: start;
+}
+
+.about-info-text .profession {
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.about-quote {
+    background-color: var(--color-primary);
+    color: var(--color-bg-main);
+    padding: 40px;
+    border-radius: 16px;
+    margin-top: 60px;
+}
+
+blockquote {
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.5;
+    position: relative;
+}
+
+.footer {
+    background-color: var(--color-primary);
+    color: #D0D8FF;
+    padding: 60px 0 40px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(217, 217, 217, 0.2);
+    padding-bottom: 30px;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-white);
+}
+
+.footer-contacts a {
+    text-decoration: none;
+    color: var(--color-white);
+    font-size: 1.2rem;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.footer-contacts p {
+    color: var(--color-white);
+}
+
+.footer-bottom {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.footer-bottom .small {
+    margin-top: 8px;
+    font-size: 0.8rem;
+}
+
+/* ── Адаптивность (Responsive) ── */
+@media (max-width: 992px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    .hero-container,
+    .grid-about {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .hero-text {
+        order: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-image-wrapper {
+        order: 1;
+    }
+
+    .hero-btns {
+        justify-content: center;
+    }
+
+    .grid-achievements {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .photo-bg-circle {
+        width: 300px;
+        height: 300px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    /* Скрываем меню на планшетах */
+}
+
+@media (max-width: 600px) {
+    .grid-achievements {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 120px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .card {
+        padding: 30px 16px;
+    }
+
+    .hero-btns {
+        flex-direction: column;
+        width: 100%;
+    }
+}
